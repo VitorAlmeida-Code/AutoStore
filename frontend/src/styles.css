@@ -137,6 +137,91 @@ input:focus, select:focus, textarea:focus {
 }
 input[type="range"] { padding: 0; accent-color: var(--red); }
 
+/* ---------- Select proprio (o <select> nativo abre uma caixa branca do SO) ---------- */
+.select { position: relative; }
+.select-trigger {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 12px 14px; border-radius: 11px;
+  background: var(--bg-2); border: 1px solid var(--border); color: var(--faint);
+  font-size: 14px; font-family: inherit; font-weight: 500; text-align: left;
+  transition: border-color .16s, box-shadow .16s, color .16s;
+}
+.select-trigger:hover { border-color: var(--border-strong); }
+.select-trigger.has-value { color: var(--text); font-weight: 600; }
+.select-trigger.open,
+.select-trigger:focus-visible {
+  outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); color: var(--text);
+}
+.select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-caret { color: var(--faint); flex-shrink: 0; transition: transform .18s, color .18s; }
+.select-trigger.open .select-caret { transform: rotate(180deg); color: var(--red); }
+
+.select-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 50;
+  max-height: 264px; overflow-y: auto; padding: 6px;
+  background: var(--bg-2); border: 1px solid var(--border-strong);
+  border-radius: 13px; box-shadow: var(--shadow);
+  animation: menuIn .16s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.select-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  width: 100%; padding: 10px 12px; border: none; border-radius: 9px;
+  background: transparent; color: var(--muted);
+  font-size: 14px; font-family: inherit; font-weight: 600; text-align: left;
+  transition: background .12s, color .12s;
+}
+.select-option.active { background: var(--surface-2); color: var(--text); }
+.select-option.selected { color: var(--red); }
+.select-option.selected.active { background: var(--red-soft); }
+.select-option svg { flex-shrink: 0; }
+
+/* Barra de rolagem do menu no tema escuro */
+.select-menu::-webkit-scrollbar { width: 8px; }
+.select-menu::-webkit-scrollbar-track { background: transparent; }
+.select-menu::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: rgba(6, 6, 8, 0.72); backdrop-filter: blur(6px);
+  animation: fadeIn .18s ease;
+  overflow-y: auto;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-card {
+  width: min(640px, 100%); max-height: calc(100vh - 48px);
+  display: flex; flex-direction: column; margin: auto;
+  background: linear-gradient(180deg, var(--bg-3), var(--bg-2));
+  border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255, 45, 63, 0.08);
+  animation: modalIn .24s cubic-bezier(.2,.8,.2,1);
+  overflow: hidden;
+}
+@keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  background: linear-gradient(120deg, var(--red-soft), transparent 72%);
+  flex-shrink: 0;
+}
+.modal-head h3 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.modal-close {
+  display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0;
+  border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--muted); transition: .16s;
+}
+.modal-close:hover { color: #fff; border-color: var(--red); background: var(--red-soft); }
+.modal-body { padding: 24px; overflow-y: auto; }
+.modal-actions {
+  display: flex; gap: 10px; justify-content: flex-end;
+  padding-top: 18px; margin-top: 4px; border-top: 1px solid var(--border);
+}
+.modal-body::-webkit-scrollbar { width: 8px; }
+.modal-body::-webkit-scrollbar-track { background: transparent; }
+.modal-body::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -295,10 +380,70 @@ tr:hover td { background: var(--surface); }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .toolbar { grid-template-columns: 1fr 1fr; }
-  .detail { grid-template-columns: 1fr; }
+  .detail { grid-template-columns: 1fr; gap: 28px; }
   .specs-table { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .hero { padding: 54px 0 36px; }
   .hero-stats { gap: 24px; }
   .nav-links a { padding: 8px 12px; }
+  .detail h1 { font-size: 34px; }
+  .detail .price { font-size: 28px; }
+}
+
+@media (max-width: 640px) {
+  .container { width: 92vw; }
+
+  /* Filtros empilhados: cada um ocupa a largura toda, sem apertar o texto */
+  .toolbar { grid-template-columns: 1fr; gap: 12px; padding: 14px; border-radius: var(--radius); }
+
+  .nav-inner { height: 62px; gap: 12px; }
+  .brand { font-size: 18px; gap: 9px; }
+  .brand svg { width: 34px; height: 34px; }
+  .nav-links { gap: 2px; }
+  .nav-links a { padding: 8px 10px; font-size: 13px; }
+
+  .hero { padding: 40px 0 30px; }
+  .hero p { font-size: 16px; }
+  .hero-stats { gap: 18px 26px; }
+  .stat .n { font-size: 25px; }
+
+  .grid { grid-template-columns: 1fr; gap: 18px; }
+  .section-head h2 { font-size: 25px; }
+
+  .thumbs img { width: 68px; height: 50px; }
+  .panel { padding: 18px; }
+
+  /* Modal vira folha ancorada embaixo, mais confortavel no polegar */
+  .modal-overlay { padding: 0; align-items: flex-end; }
+  .modal-card {
+    width: 100%; max-height: 92vh; margin: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-bottom: none;
+    animation: sheetIn .26s cubic-bezier(.2,.8,.2,1);
+  }
+  .modal-head { padding: 17px 18px; }
+  .modal-head h3 { font-size: 19px; }
+  .modal-body { padding: 18px; }
+  /* Botoes de acao lado a lado e cheios, faceis de acertar */
+  .modal-actions { flex-direction: row-reverse; }
+  .modal-actions .btn { flex: 1; }
+
+  /* Chat ocupa a tela quase toda no celular */
+  .chat-fab { right: 16px; bottom: 16px; width: 56px; height: 56px; font-size: 23px; }
+  .chat-panel {
+    right: 12px; left: 12px; bottom: 84px;
+    width: auto; height: min(560px, 70vh);
+  }
+
+  /* Acoes da tabela do admin nao espremem as colunas */
+  .table-wrap table { min-width: 560px; }
+}
+
+@keyframes sheetIn { from { opacity: 0; transform: translateY(100%); } to { opacity: 1; transform: none; } }
+
+/* Alvos de toque confortaveis em telas de dedo */
+@media (hover: none) {
+  .btn { padding: 13px 20px; }
+  .select-option { padding: 12px; }
+  .card:hover { transform: none; }
 }

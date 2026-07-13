@@ -62,7 +62,14 @@ export interface RetrieveResult {
 export async function retrieve(question: string, k = 5): Promise<RetrieveResult> {
   if (hasGeminiKey()) {
     try {
-      return { chunks: await retrieveVector(question, k), mode: "vector" };
+      const chunks = await retrieveVector(question, k);
+      if (chunks.length > 0) return { chunks, mode: "vector" };
+      // Zero resultados com a chave presente quase sempre significa base sem
+      // embeddings (ingest nunca rodou com a chave), nao pergunta sem resposta.
+      console.warn(
+        "[retrieve] busca vetorial voltou vazia. Os chunks provavelmente estao sem embedding. " +
+          "Rode 'npm run rag:ingest' com a GEMINI_API_KEY no .env (ou 'npm run doctor' pra diagnosticar)."
+      );
     } catch (err) {
       console.error("[retrieve] busca vetorial falhou, caindo pra lexical:", err);
     }

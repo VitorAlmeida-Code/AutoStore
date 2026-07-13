@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, formatPrice } from "../api";
 import type { Car, Lead } from "../types";
+import Modal from "../components/Modal";
 
 type Tab = "carros" | "leads";
 
@@ -89,9 +90,8 @@ function CarsAdmin() {
       </div>
 
       {editing && (
-        <div className="panel" style={{ marginTop: 24, maxWidth: 620 }}>
-          <h3>{editing.id ? "Editar carro" : "Novo carro"}</h3>
-          <form className="form-grid" onSubmit={save} style={{ marginTop: 12 }}>
+        <Modal title={editing.id ? "Editar carro" : "Novo carro"} onClose={() => setEditing(null)}>
+          <form className="form-grid" onSubmit={save}>
             <div className="form-row">
               <Input label="Montadora *" value={editing.montadora} onChange={(v) => setEditing({ ...editing, montadora: v })} />
               <Input label="Modelo *" value={editing.modelo} onChange={(v) => setEditing({ ...editing, modelo: v })} />
@@ -117,12 +117,12 @@ function CarsAdmin() {
               <label>Descrição</label>
               <textarea rows={3} value={editing.descricao ?? ""} onChange={(e) => setEditing({ ...editing, descricao: e.target.value })} />
             </div>
-            <div style={{ display: "flex", gap: 10 }}>
-              <button className="btn btn-primary">Salvar</button>
+            <div className="modal-actions">
               <button type="button" className="btn btn-ghost" onClick={() => setEditing(null)}>Cancelar</button>
+              <button className="btn btn-primary">Salvar</button>
             </div>
           </form>
-        </div>
+        </Modal>
       )}
     </>
   );

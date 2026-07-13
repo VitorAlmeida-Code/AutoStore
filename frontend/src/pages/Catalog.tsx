@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api } from "../api";
 import type { Car, Facets } from "../types";
 import CarCard from "../components/CarCard";
+import Select from "../components/Select";
 
 export default function Catalog() {
   const [cars, setCars] = useState<Car[]>([]);
@@ -60,6 +61,20 @@ export default function Catalog() {
             Compare specs, cores e preços, tire dúvidas com o nosso assistente de IA e
             demonstre interesse em segundos. Sem fila, sem pressão.
           </p>
+          <div className="hero-stats">
+            <div className="stat">
+              <div className="n">15<span className="u">.</span></div>
+              <div className="l">modelos no pátio</div>
+            </div>
+            <div className="stat">
+              <div className="n">5<span className="u">.</span></div>
+              <div className="l">montadoras</div>
+            </div>
+            <div className="stat">
+              <div className="n">IA<span className="u">.</span></div>
+              <div className="l">tira dúvidas na hora</div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -73,24 +88,18 @@ export default function Catalog() {
               onChange={(e) => setQ(e.target.value)}
             />
           </div>
-          <div className="field">
-            <label>Categoria</label>
-            <select value={categoria} onChange={(e) => setCategoria(e.target.value)}>
-              <option value="">Todas</option>
-              {facets?.categorias.map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label>Montadora</label>
-            <select value={montadora} onChange={(e) => setMontadora(e.target.value)}>
-              <option value="">Todas</option>
-              {facets?.montadoras.map((m) => (
-                <option key={m} value={m}>{m}</option>
-              ))}
-            </select>
-          </div>
+          <Select
+            label="Categoria"
+            value={categoria}
+            onChange={setCategoria}
+            options={(facets?.categorias ?? []).map((c) => ({ value: c, label: c }))}
+          />
+          <Select
+            label="Montadora"
+            value={montadora}
+            onChange={setMontadora}
+            options={(facets?.montadoras ?? []).map((m) => ({ value: m, label: m }))}
+          />
           <div className="field">
             <label>Preço máx · {priceLabel}</label>
             <input
