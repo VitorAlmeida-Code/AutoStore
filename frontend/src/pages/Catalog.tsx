@@ -60,20 +60,6 @@ export default function Catalog() {
             Compare specs, cores e preços, tire dúvidas com o nosso assistente de IA e
             demonstre interesse em segundos. Sem fila, sem pressão.
           </p>
-          <div className="hero-stats">
-            <div className="stat">
-              <div className="n">15<span className="u">.</span></div>
-              <div className="l">modelos no pátio</div>
-            </div>
-            <div className="stat">
-              <div className="n">5<span className="u">.</span></div>
-              <div className="l">montadoras</div>
-            </div>
-            <div className="stat">
-              <div className="n">IA<span className="u">.</span></div>
-              <div className="l">tira dúvidas na hora</div>
-            </div>
-          </div>
         </div>
       </section>
 
