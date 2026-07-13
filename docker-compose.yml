@@ -1,0 +1,20 @@
+# Alternativa ao Supabase: sobe um Postgres 16 com a extensao pgvector ja incluida.
+# Uso:  docker compose up -d
+# Depois no backend/.env:
+#   DATABASE_URL=postgresql://postgres:postgres@localhost:5432/autostore
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: autostore-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: autostore
+    ports:
+      - "5432:5432"
+    volumes:
+      - autostore_pgdata:/var/lib/postgresql/data
+
+volumes:
+  autostore_pgdata:

@@ -1,0 +1,42 @@
+PACOTE DE DADOS - HACKATHON AUTOSTORE (CARROS REAIS)
+======================================================
+
+Conteudo:
+- Hackathon_AutoStore_Especificacao.docx  : especificacao completa do desafio
+- Hackathon_AutoStore_presentation.pptx   : apresentacao do kickoff
+- assets/carga-carros_catalogo.csv        : catalogo com 15 carros reais (3 por montadora)
+- assets/carros_catalogo.json             : mesmo catalogo em JSON (ideal p/ seed e RAG)
+- assets/RAG-AutoStore_Base_Tecnica.pdf   : fichas tecnicas + FAQ por carro (corpus pronto p/ RAG)
+- assets/enriquecidos/                    : versoes enriquecidas e reconciliadas para candidatos
+  - carga-carros_catalogo.enriched.csv
+  - carros_catalogo.enriched.json
+  - RAG-AutoStore_Base_Tecnica.enriched.md / .docx
+  - RECONCILIACAO_DADOS_ENRIQUECIDOS.md
+- assets/imagens/                         : 3-4 fotos por modelo (licenca livre, Wikimedia Commons)
+
+Montadoras: Toyota, Volkswagen, Chevrolet, Hyundai, BYD.
+
+Campos do catalogo: montadora, modelo, categoria, ano, motor, potencia_cv, cambio,
+consumo, preco_a_partir_rs (+ preco_obs), cores (referencia), itens, desc (texto p/ RAG),
+imagem_arquivo (foto principal), imagens_extras no CSV / imagens no JSON (demais fotos)
+e foto_referencia (categoria no Wikimedia Commons).
+
+Fotos: a foto principal de cada carro tem o nome do modelo (ex.: imagens/toyota_corolla.jpg)
+e as adicionais terminam em _02, _03, _04. Autor, licenca e pagina de origem de cada foto
+estao em imagens/CREDITOS_FOTOS.csv - mantenha esse arquivo junto das fotos (licencas
+CC BY / CC BY-SA exigem atribuicao).
+
+IMPORTANTE sobre precos e specs: dados de referencia coletados de fontes publicas
+(linha 2026, mercado BR); confirme valores atuais antes de uso oficial.
+
+VERSAO ENRIQUECIDA:
+Os arquivos enriquecidos preservam os valores canonicos do pacote original para preco,
+ano, motor, potencia, cambio, consumo, cores e itens. Eles adicionam campos curados
+para uso em catalogo, busca, comparacao e RAG: slug, carroceria, tipo de combustivel,
+propulsao, faixa de preco, tags de publico, casos de uso, argumentos comerciais,
+trade-offs, palavras-chave, evidencias e URLs oficiais consultadas.
+
+Para novos projetos, use:
+- assets/enriquecidos/carros_catalogo.enriched.json quando quiser dados estruturados completos;
+- assets/enriquecidos/carga-carros_catalogo.enriched.csv quando quiser seed tabular;
+- assets/enriquecidos/RAG-AutoStore_Base_Tecnica.enriched.md ou .docx como corpus textual revisavel.
