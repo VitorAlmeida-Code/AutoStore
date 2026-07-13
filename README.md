@@ -55,8 +55,6 @@ DATABASE_URL=postgresql://postgres:...@db.xxxx.supabase.co:5432/postgres
 GEMINI_API_KEY=sua_chave_aqui        # deixe vazio para rodar em modo reserva
 ```
 
-O `.env` está no `.gitignore` e **nunca** vai para o Git.
-
 ### 3. Instalar e preparar o backend
 
 ```bash
@@ -84,40 +82,6 @@ cd frontend && npm install && npm run dev   # http://localhost:5173
 ```
 
 Abra **http://localhost:5173**.
-
----
-
-## Roteiro de validação
-
-1. **Catálogo**: a home lista os 15 carros. Use a busca e os filtros (categoria, montadora, preço). ✅ US01
-2. **Detalhe**: clique num card. Veja fotos, specs, cores e itens. ✅ US02
-3. **Chat**: clique no botão 💬 (canto inferior direito) e pergunte:
-   - "Quais cores e o consumo do Corolla Cross?"
-   - "Compare o Onix e o HB20 para uso urbano"
-   - "Qual SUV elétrico você recomenda?"
-   - "Vocês vendem motos?" (deve dizer que não sabe / não vende, sem inventar) ✅ US03
-4. **Lead**: na página de um carro, preencha "Tenho interesse" e envie. ✅ US04
-5. **Consultar leads**: vá em **Área da loja → Leads**. O lead aparece lá (persistido no banco). Recarregue a página: continua lá. ✅ US05
-6. **Health check**: `GET http://localhost:3001/api/health` mostra se a chave e o banco estão configurados e o modo do chat.
-
----
-
-## Endpoints da API
-
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/api/cars` | Lista carros. Filtros: `?q=&categoria=&montadora=&precoMin=&precoMax=` |
-| GET | `/api/cars/facets` | Categorias, montadoras e faixa de preço para os filtros |
-| GET | `/api/cars/:idOrSlug` | Detalhe de um carro |
-| POST | `/api/cars` | Cria carro |
-| PUT | `/api/cars/:id` | Edita carro |
-| DELETE | `/api/cars/:id` | Remove carro |
-| POST | `/api/chat` | Chat RAG. Body: `{ "message": "..." }` |
-| POST | `/api/leads` | Cria lead. Body: `{ nome, email?, telefone?, car_id?, interesse?, mensagem? }` |
-| GET | `/api/leads` | Lista leads (consulta do avaliador) |
-| GET | `/api/health` | Status do sistema |
-
----
 
 ## Como funciona o RAG
 
@@ -157,30 +121,4 @@ autostore/
 - A `GEMINI_API_KEY` fica só no backend (`.env`, fora do Git) e nunca é enviada ao frontend.
 - O banco usa consultas parametrizadas (sem concatenar SQL), evitando injeção.
 
----
 
-## Alternativa: Postgres com Docker (sem Supabase)
-
-Se preferir rodar o banco local com Docker, use o `docker-compose.yml` na raiz:
-
-```bash
-docker compose up -d      # sobe Postgres 16 com pgvector em localhost:5432
-```
-
-E no `backend/.env`:
-
-```
-DATABASE_URL=postgresql://postgres:postgres@localhost:5432/autostore
-```
-
-Depois siga os passos 3 e 4 normalmente.
-
----
-
-## Limitações conhecidas
-
-- Preços e specs são de referência (linha 2026), conforme o pacote oficial. Não devem ser usados para venda real sem confirmação.
-- A área da loja (CRUD e leads) não tem autenticação; é uma tela administrativa simples para a demo.
-- O reranking (reordenar resultados) não foi implementado; é opcional no desafio.
-
-Veja **DECISOES_TECNICAS.md** para as escolhas de arquitetura e trade-offs.
